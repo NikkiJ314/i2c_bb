@@ -1,13 +1,20 @@
 #include <Arduino.h>
-#include "/Users/Nik/hi/hello/lib/i2c_bb.h"
+#include "i2c_bb.h"
+#include "pins.h"
 
 void setup() {
     Serial.begin(115200);
+    delay(10);
+
+    I2C_Wire wire = I2C_Wire(ADC_SDA, ADC_SCL);
+
+    wire.start();
+    wire.writeByte(0b10010000);
 
     delay(100);
 }
 
-void loop () {
-    Serial.println("Hello!");
+void loop() {
+    
 }
 
