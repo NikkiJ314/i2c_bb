@@ -10,6 +10,8 @@
             "includePath": [
                 "/Users/Nik/hi/hello/include",
                 "/Users/Nik/hi/hello/src",
+                "/Users/Nik/.platformio/packages/framework-arduinoespressif32/libraries/Wire/src",
+                "/Users/Nik/hi/hello/lib/pins",
                 "/Users/Nik/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/newlib/platform_include",
                 "/Users/Nik/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include",
                 "/Users/Nik/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/esp_additions/freertos",
@@ -207,7 +209,6 @@
                 "/Users/Nik/.platformio/packages/framework-arduinoespressif32/cores/esp32",
                 "/Users/Nik/.platformio/packages/framework-arduinoespressif32/variants/esp32",
                 "/Users/Nik/hi/hello/lib/i2c_bb",
-                "/Users/Nik/hi/hello/lib/pins",
                 "/Users/Nik/.platformio/packages/framework-arduinoespressif32/libraries/ArduinoOTA/src",
                 "/Users/Nik/.platformio/packages/framework-arduinoespressif32/libraries/AsyncUDP/src",
                 "/Users/Nik/.platformio/packages/framework-arduinoespressif32/libraries/BLE/src",
@@ -240,7 +241,6 @@
                 "/Users/Nik/.platformio/packages/framework-arduinoespressif32/libraries/WiFi/src",
                 "/Users/Nik/.platformio/packages/framework-arduinoespressif32/libraries/WiFiClientSecure/src",
                 "/Users/Nik/.platformio/packages/framework-arduinoespressif32/libraries/WiFiProv/src",
-                "/Users/Nik/.platformio/packages/framework-arduinoespressif32/libraries/Wire/src",
                 ""
             ],
             "browse": {
@@ -248,6 +248,8 @@
                 "path": [
                     "/Users/Nik/hi/hello/include",
                     "/Users/Nik/hi/hello/src",
+                    "/Users/Nik/.platformio/packages/framework-arduinoespressif32/libraries/Wire/src",
+                    "/Users/Nik/hi/hello/lib/pins",
                     "/Users/Nik/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/newlib/platform_include",
                     "/Users/Nik/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include",
                     "/Users/Nik/.platformio/packages/framework-arduinoespressif32/tools/sdk/esp32/include/freertos/include/esp_additions/freertos",
@@ -445,7 +447,6 @@
                     "/Users/Nik/.platformio/packages/framework-arduinoespressif32/cores/esp32",
                     "/Users/Nik/.platformio/packages/framework-arduinoespressif32/variants/esp32",
                     "/Users/Nik/hi/hello/lib/i2c_bb",
-                    "/Users/Nik/hi/hello/lib/pins",
                     "/Users/Nik/.platformio/packages/framework-arduinoespressif32/libraries/ArduinoOTA/src",
                     "/Users/Nik/.platformio/packages/framework-arduinoespressif32/libraries/AsyncUDP/src",
                     "/Users/Nik/.platformio/packages/framework-arduinoespressif32/libraries/BLE/src",
@@ -478,7 +479,6 @@
                     "/Users/Nik/.platformio/packages/framework-arduinoespressif32/libraries/WiFi/src",
                     "/Users/Nik/.platformio/packages/framework-arduinoespressif32/libraries/WiFiClientSecure/src",
                     "/Users/Nik/.platformio/packages/framework-arduinoespressif32/libraries/WiFiProv/src",
-                    "/Users/Nik/.platformio/packages/framework-arduinoespressif32/libraries/Wire/src",
                     ""
                 ]
             },
