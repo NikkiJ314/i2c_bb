@@ -1,5 +1,6 @@
 #include <Arduino.h>
 #include "pins.h"
+#include "i2c_bb.h"
 
 void writePin(int pin, int mode){
 
@@ -34,76 +35,23 @@ void setup() {
 }
  
 void loop() {
-    //First ensure that both are HIGH
-    writePin(SDA, HIGH);
-    writePin(SCL, HIGH);
+    // //First ensure that both are HIGH
+    // writePin(SDA, HIGH);
+    // writePin(SCL, HIGH);
 
     
 
-    //Write SDA to LOW
-    writePin(SDA, LOW);
+    // //Write SDA to LOW
+    // writePin(SDA, LOW);
+    I2C_Wire wire = I2C_Wire(ADC_SCL, ADC_SDA);
+    wire.start();
+    int ack = wire.writeByte(0b10010000);
 
-    
-
-
-    int i = 0;
-    bool bits[8] = {1, 0, 0, 1, 0, 0, 0, 0};
-
-    //First ensure that SCL is LOW
-    writePin(SCL, LOW);
-
-    for (int i = 0; i < 8; i++){
-        // bits[i] = 0x01 & (byte >> (7 - i));
-
-        //Pull the data bit in the desired direction
-        switch (bits[i]){
-            case 0:
-                writePin(SDA, LOW);
-            default:
-                writePin(SDA, HIGH);
-        }
-
-        //Pull the clock HIGH
-        writePin(SCL, HIGH);
-
-        
-
-        //Pull the clock LOW again
-        writePin(SCL, LOW);
-        
-        // Serial.println(bits[i]);
-        
-
+    if (ack) {
+        Serial.println("nut");
     }
-
-    //Transmitter releases SDA line
-    writePin(SDA, HIGH);
-
-    //HIGH clock cycle
-    writePin(SCL, HIGH);
-    // delay(1);
-
-    // for (int i = 0; i < 100; i++){
-    //     Serial.println(digitalRead(SDA));
-    // }
-
-    Serial.print(count);
-    Serial.print(" ");
-
-    int resp = digitalRead(SDA);
-
-    if (resp == LOW) {
-        Serial.println("HOLY SHIT!!");
-    }
-    if (resp == HIGH) {
-        Serial.println("Sad");
-    }
-
-    writePin(SCL, LOW);
-
-    count++;
 
     for (;;) {
-        
+
     }
 }

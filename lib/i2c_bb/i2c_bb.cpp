@@ -10,11 +10,8 @@ I2C_Wire::I2C_Wire(int SCL, int SDA)  {
     _SDA = SDA;
 
     //High Impedance -> Pulled Up
-
     writePin(_SCL, HIGH);
     writePin(_SDA, HIGH);
-    // digitalWrite(_SDA, HIGH);
-    // digitalWrite(_SCL, HIGH);
 }
 
 void I2C_Wire::start() {
@@ -25,8 +22,6 @@ void I2C_Wire::start() {
     //First ensure that both are HIGH
     writePin(_SDA, HIGH);
     writePin(_SCL, HIGH);
-
-    delay(delay_time);
 
     //Write SDA to LOW
     writePin(_SDA, LOW);
@@ -48,13 +43,12 @@ void I2C_Wire::stop() {
     writePin(_SDA, HIGH);
 }
 
-void I2C_Wire::writeByte(int byte) {
-    //Suppose that the target byte was 0b11111111
+int I2C_Wire::writeByte(int byte) {
     int i = 0;
     bool bits[8];
 
     //First ensure that SCL is LOW
-    writePin(_SCL, LOW);
+    writePin(SCL, LOW);
 
     for (int i = 0; i < 8; i++){
         bits[i] = 0x01 & (byte >> (7 - i));
@@ -62,66 +56,46 @@ void I2C_Wire::writeByte(int byte) {
         //Pull the data bit in the desired direction
         switch (bits[i]){
             case 0:
-                writePin(_SDA, LOW);
+                writePin(SDA, LOW);
             default:
-                writePin(_SDA, HIGH);
+                writePin(SDA, HIGH);
         }
 
         //Pull the clock HIGH
-        writePin(_SCL, HIGH);
-
-        delay(delay_time);
+        writePin(SCL, HIGH);
 
         //Pull the clock LOW again
-        writePin(_SCL, LOW);
-        
-        delay(delay_time);
-
-        Serial.println(bits[i]);
+        writePin(SCL, LOW);
 
     }
 
     //Transmitter releases SDA line
-    pinMode(_SDA, INPUT);
+    writePin(SDA, HIGH);
 
     //HIGH clock cycle
-    writePin(_SCL, HIGH);
+    writePin(SCL, HIGH);
 
-    for (int i = 0; i < 100; i++){
-        Serial.println(digitalRead(_SDA));
-    }
+    int ack = digitalRead(SDA);
 
-    // int resp = digitalRead(_SDA);
+    writePin(SCL, LOW);
 
-    // if (resp == LOW) {
-    //     Serial.println("HOLY SHIT!!");
-    // }
-    // if (resp = HIGH) {
-    //     Serial.println("Sad");
-    // }
-
-    writePin(_SCL, LOW);
+    return !ack;
 
 }
 
-int I2C_Wire::writePin(int pin, int mode){
+void I2C_Wire::writePin(int pin, int mode){
 
     //Open Drain; HIGH means to let pullups take care of it
     if (mode == HIGH) {
         pinMode(pin, INPUT);
-        // digitalWrite(pin, HIGH);
-
-        return 1;
     }
 
     //LOW
     if (mode == LOW) {
         pinMode(pin, OUTPUT);
         digitalWrite(pin, LOW);
-
-        return 0;
     }
 
-    return -1;
+    delay(delay_time);
 
 }

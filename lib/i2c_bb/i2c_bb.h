@@ -5,13 +5,13 @@ class I2C_Wire {
     private:
         int _SCL;
         int _SDA;
-        int writePin(int pin, int mode);
+        void writePin(int pin, int mode);
 
     public:
         I2C_Wire(int SCL, int SDA);
         void start();
         void stop();
-        void writeByte(int byte);
+        int writeByte(int byte);
 };
 
 #endif
