@@ -72,14 +72,15 @@ int I2C_Wire::writeByte(int byte) {
     //Transmitter releases SDA line
     writePin(SDA, HIGH);
 
-    //HIGH clock cycle
-    writePin(SCL, HIGH);
+    // //HIGH clock cycle
+    // writePin(SCL, HIGH);
 
-    int ack = digitalRead(SDA);
+    // int ack = digitalRead(SDA);
 
-    writePin(SCL, LOW);
+    // writePin(SCL, LOW);
 
-    return !ack;
+    // return !ack;
+    return 1;
 
 }
 
