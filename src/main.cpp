@@ -61,6 +61,7 @@ void loop() {
         switch (bits[i]){
             case 0:
                 writePin(SDA, LOW);
+                break;
             default:
                 writePin(SDA, HIGH);
         }
@@ -73,49 +74,16 @@ void loop() {
 
     }
 
-    
-    Serial.println("Before Releasing SDA");
-    for (i = 0; i < 100; i++) {
-        Serial.print("1 #");
-        Serial.print(i);
-        Serial.print(" ---: ");
-        Serial.println(digitalRead(SDA));
-    }
-
     //Transmitter releases SDA line
     writePin(SDA, HIGH);
-
-    Serial.println("After Releasing SDA, before pulling CLK HIGH");
-    for (i = 0; i < 100; i++) {
-        Serial.print("2 #");
-        Serial.print(i);
-        Serial.print(" ---: ");
-        Serial.println(digitalRead(SDA));
-    }
 
     //HIGH clock cycle
     writePin(SCL, HIGH);
 
-    Serial.println("After pulling CLK HIGH");
-    for (i = 0; i < 100; i++) {
-        Serial.print("3 #");
-        Serial.print(i);
-        Serial.print(" ---: ");
-        Serial.println(digitalRead(SDA));
-    }
-
-
     int ack = digitalRead(SDA);
+    Serial.println(ack);
 
     writePin(SCL, LOW);
-
-    Serial.println("After pulling CLK LOW");
-    for (i = 0; i < 100; i++) {
-        Serial.print("4 #");
-        Serial.print(i);
-        Serial.print(" ---: ");
-        Serial.println(digitalRead(SDA));
-    }
 
     for (;;) {
 
