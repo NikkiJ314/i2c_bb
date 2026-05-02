@@ -37,18 +37,15 @@ void I2C_Wire::stop() {
     writePin(_SDA, LOW);
     writePin(_SCL, HIGH);
 
-    delay(delay_time);
-
     //Write SDA to HIGH
     writePin(_SDA, HIGH);
 }
 
-int I2C_Wire::writeByte(int byte) {
-    int i = 0;
+int I2C_Wire::writeByte(int byte){
     bool bits[8];
 
     //First ensure that SCL is LOW
-    writePin(SCL, LOW);
+    writePin(_SCL, LOW);
 
     for (int i = 0; i < 8; i++){
         bits[i] = 0x01 & (byte >> (7 - i));
@@ -56,33 +53,79 @@ int I2C_Wire::writeByte(int byte) {
         //Pull the data bit in the desired direction
         switch (bits[i]){
             case 0:
-                writePin(SDA, LOW);
+                writePin(_SDA, LOW);
+                break;
             default:
-                writePin(SDA, HIGH);
+                writePin(_SDA, HIGH);
         }
 
+        delay(delay_time);
+
         //Pull the clock HIGH
-        writePin(SCL, HIGH);
+        writePin(_SCL, HIGH);
+        
+        delay(delay_time);
 
         //Pull the clock LOW again
-        writePin(SCL, LOW);
+        writePin(_SCL, LOW);
 
     }
 
     //Transmitter releases SDA line
-    writePin(SDA, HIGH);
+    writePin(_SDA, HIGH);
 
-    // //HIGH clock cycle
-    // writePin(SCL, HIGH);
+    //HIGH clock cycle
+    writePin(_SCL, HIGH);
 
-    // int ack = digitalRead(SDA);
+    int ack = digitalRead(_SDA);
 
-    // writePin(SCL, LOW);
+    writePin(_SCL, LOW);
 
-    // return !ack;
-    return 1;
-
+    return ack;
 }
+
+// int I2C_Wire::readByte(){
+//     bool bits[8];
+
+//     //First ensure that SCL is LOW
+//     writePin(_SCL, LOW);
+
+//     for (int i = 0; i < 8; i++){
+//         bits[i] = 0x01 & (byte >> (7 - i));
+
+//         //Pull the data bit in the desired direction
+//         switch (bits[i]){
+//             case 0:
+//                 writePin(_SDA, LOW);
+//                 break;
+//             default:
+//                 writePin(_SDA, HIGH);
+//         }
+
+//         delay(delay_time);
+
+//         //Pull the clock HIGH
+//         writePin(_SCL, HIGH);
+        
+//         delay(delay_time);
+
+//         //Pull the clock LOW again
+//         writePin(_SCL, LOW);
+
+//     }
+
+//     //Transmitter releases SDA line
+//     writePin(_SDA, HIGH);
+
+//     //HIGH clock cycle
+//     writePin(_SCL, HIGH);
+
+//     int ack = digitalRead(_SDA);
+
+//     writePin(_SCL, LOW);
+
+//     return ack;
+// }
 
 void I2C_Wire::writePin(int pin, int mode){
 
